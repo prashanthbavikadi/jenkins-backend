@@ -67,7 +67,7 @@ pipeline {
                     aws eks update-kubeconfig --region us-east-1 --name expense-1
                     cd helm
                     sed -i 's/IMAGE_VERSION/${appVersion}/g' values.yaml
-                    helm upgrade --install backend .  
+                    helm install frontend . 
                 """
             }
         }
