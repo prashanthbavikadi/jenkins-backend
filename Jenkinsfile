@@ -52,14 +52,22 @@ pipeline {
                 """
             }
         }
-
+        stage('Helm Lint & Dry Run') {
+            steps {
+            sh """
+                cd helm
+                helm lint .
+                helm upgrade --install --dry-run --debug backend .
+            """
+            }
+        }
         stage('Deploy'){
             steps{
                 sh """
                     aws eks update-kubeconfig --region us-east-1 --name expense-1
                     cd helm
                     sed -i 's/IMAGE_VERSION/${appVersion}/g' values.yaml
-                    helm upgrade --install backend .
+                    helm upgrade --install backend .  
                 """
             }
         }
